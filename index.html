@@ -116,9 +116,9 @@ section[id]{scroll-margin-top:64px}
   <a class="cta" href="https://youtu.be/ZAjWIIE8XNM" target="_blank" rel="noopener">Watch the set</a>
 </div></nav>
 <header class="hero">
-  <div class="loopbox" role="img" aria-label="Footage from the first Warp Drive show: WENZL at the decks in front of projected rings of red and white light, arms raised as jets of white fog fire upward"><video id="va" muted playsinline autoplay preload="auto" poster="show.jpg" src="show-1.mp4"></video><video id="vb" muted playsinline preload="auto" style="opacity:0"></video></div>
+  <div class="loopbox" role="img" aria-label="Footage from the first Warp Drive show, cutting between many looks: green and blue projected rings and cubes, saxophone, red projections, white light beams, and jets of white fog firing as the music drops"><video id="va" muted playsinline autoplay preload="auto" poster="show.jpg" src="looks-a4.mp4"></video><video id="vb" muted playsinline preload="auto" style="opacity:0"></video></div>
 <script>
-(function(){var srcs=["show-1.mp4","show-2.mp4","show-3.mp4"],v=[document.getElementById("va"),document.getElementById("vb")],cur=0,i=0;
+(function(){var srcs=["looks-a4.mp4","looks-b4.mp4"],v=[document.getElementById("va"),document.getElementById("vb")],cur=0,i=0;
 v[0].removeAttribute("autoplay");v[1].src=srcs[1];v[1].load();
 function next(){var nxt=1-cur,old=cur;i=(i+1)%srcs.length;v[nxt].style.opacity=1;v[nxt].currentTime=0;var p=v[nxt].play();if(p&&p.catch)p.catch(function(){});v[old].style.opacity=0;cur=nxt;setTimeout(function(){v[old].src=srcs[(i+1)%srcs.length];v[old].load();},400);}
 v[0].addEventListener("ended",next);v[1].addEventListener("ended",next);
