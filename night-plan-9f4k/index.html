@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Warp Drive: one night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same look as warpdrive.world: one dark column, ice-blue accent, gold labels. The only colour beyond that is the six spending chunks. */
+:root{
+  color-scheme: dark;
+  --void:#05080d; --deck:#0d141d; --line:#1e2a38; --ice:#9fe6f5; --gold:#e8c66a; --text:#e9f1f6; --dim:#8fa3b3;
+  --display:"Syne","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+}
+*{box-sizing:border-box}
+/* the Warp Drive disc sits behind the whole page, dimmed so the text stays readable */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("https://warpdrive.world/disc.jpg") center 30%/cover no-repeat;opacity:.34}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,13,.35),rgba(5,8,13,.8) 70%)}
+body{margin:0;background:var(--void);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{padding-block:3rem 2.5rem}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,7vw,4.6rem);line-height:.98;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1 span{display:block;font-weight:600;font-size:clamp(.8rem,2.1vw,1.3rem);letter-spacing:.3em;line-height:1.5;color:var(--ice);margin-bottom:1.1em}
+.lede{max-width:38em;font-size:1.15rem;margin:1.4rem 0 0}
+section{padding-block:3rem;border-top:1px solid var(--line)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 .8rem}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.2vw,2.4rem);line-height:1.05;margin:0 0 .4rem;text-wrap:balance}
+h2 small{font-family:var(--mono);font-weight:500;font-size:.55em;color:var(--ice);margin-left:.5em;white-space:nowrap}
+p{max-width:40em;margin:0 0 1rem}
+.dim{color:var(--dim)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:1.6rem;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-family:var(--mono);font-weight:500;font-size:1.5rem;color:var(--ice);font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--dim)}
+.track{margin-top:1.4rem}
+.bar,.pct{display:flex;gap:2px}
+.bar{height:48px}
+.seg{border-radius:4px;min-width:3px}
+.pct{margin-top:6px;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--text)}
+.pct div{text-align:center;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin-top:1.4rem}
+td{padding:10px 12px 10px 0;vertical-align:top;border-top:1px solid var(--line)}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.what{color:var(--dim);font-size:15px}
+td b{font-weight:500}
+.chip{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:9px;vertical-align:-1px}
+footer .wrap{padding-block:2rem 3rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim)}
+@media (max-width:640px){td.what{display:block;padding-top:0;border-top:0}tr{display:block}td{display:inline-block}td.name{width:50%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1><span>WARP DRIVE</span>One night, and where the money goes</h1>
+<p class="lede">A DJ and saxophone show where the visuals and lights follow the music by themselves. Once a month, New York and Los Angeles in turn. This page shows what one night costs and how it is spent.</p>
+<div class="facts">
+<div><b>$200,000</b><span>for the first year, twelve nights</span></div>
+<div><b>$110,000</b><span>now, for the first six nights</span></div>
+<div><b>$90,000</b><span>released when two of those nights sell 300 paid tickets</span></div>
+</div>
+</div></header>
+
+<main class="wrap" id="charts"></main>
+
+<div class="wrap">
+<section>
+<p class="label">Paid from ticket sales</p>
+<h2>Ambassadors</h2>
+<p>People who already lead a group that goes out together sell tickets through their own link and keep a fifth of each one. They cost nothing unless they sell.</p>
+<div class="track" style="width:min(100%,560px)"><div class="bar" style="height:36px">
+<div class="seg" style="flex:24 0 0;background:var(--s3)" title="Warp Drive keeps $24 (80%)"></div>
+<div class="seg" style="flex:6 0 0;background:var(--s5)" title="Ambassador earns $6 (20%)"></div></div>
+<div class="pct"><div style="flex:24 0 0">80% to the night, $24</div><div style="flex:6 0 0">20%, $6</div></div></div>
+<table>
+<tr><td class="name"><b>Who</b></td><td class="what">Past ticket buyers first, then run clubs, dance and flow-arts teachers, ecstatic dance hosts, festival camps, college music clubs, and the opening DJs</td></tr>
+<tr><td class="name"><b>Offer</b></td><td class="what">20% of every $30 ticket sold through their link. Free entry at 5 tickets, a table for their group at 10</td></tr>
+<tr><td class="name"><b>Target</b></td><td class="what">10 ambassadors selling 10 tickets each: 100 tickets, a third of the 300 mark</td></tr>
+</table>
+</section>
+
+<section>
+<p class="label">The room</p>
+<h2>Rooms that already have the screen</h2>
+<p>Warp Drive only books rooms with a video wall or projector built in. The club supplies room, sound and screen, so no screen is hired. In Los Angeles the show travels with its own lights. In New York the decks and four moving lights are rented for the night.</p>
+</section>
+</div>
+
+<footer><div class="wrap">Figures are planning estimates, December 2026. Percentages are rounded. Private page, please do not forward.</div></footer>
+
+<script>
+const MAX = 9845;
+const shows = [
+ {label:"Los Angeles", name:"One LA night", total:7645, about:"about $7,600", parts:[
+  ["Promotion",2900,"s1","Street team $900, ads $750, scene pages and influencers $1,000, artwork $250"],
+  ["Talent",1950,"s2","Four opening DJs at $300 each, one guest musician $750"],
+  ["Film",1500,"s3","Two cameras and an edit, every night"],
+  ["Show gear",300,"s7","Van and fog for the show's own lights"],
+  ["Runner",300,"s4","One helper on the night"],
+  ["Cushion",695,"s6","10% for surprises"]]},
+ {label:"New York", name:"One New York night", total:9845, about:"about $9,800", parts:[
+  ["Promotion",2900,"s1","Street team $900, ads $750, scene pages and influencers $1,000, artwork $250"],
+  ["Talent",1950,"s2","Four opening DJs at $300 each, one guest musician $750"],
+  ["Film",1500,"s3","Two cameras and an edit, every night"],
+  ["Show gear",1000,"s7","Rented decks and mixer, four moving lights, delivery and fog"],
+  ["Runner",300,"s4","One helper on the night"],
+  ["Travel",1300,"s5","Flight and three nights for Wenzl"],
+  ["Cushion",895,"s6","10% for surprises"]]}
+];
+const $ = n => "$" + n.toLocaleString("en-US");
+const root = document.getElementById("charts");
+for (const s of shows) {
+  const sec = document.createElement("section");
+  let bar = "", pct = "", rows = "";
+  for (const [label, v, c, what] of s.parts) {
+    const p = Math.round(v / s.total * 100);
+    bar += `<div class="seg" style="flex:${v} 0 0;background:var(--${c})" title="${label}: ${$(v)} (${p}%)"></div>`;
+    pct += `<div style="flex:${v} 0 0">${p >= 9 ? p + "%" : ""}</div>`;
+    rows += `<tr><td class="name"><span class="chip" style="background:var(--${c})"></span><b>${label}</b></td><td class="num">${$(v)}</td><td class="num">${p}%</td><td class="what">${what}</td></tr>`;
+  }
+  sec.innerHTML = `<p class="label">${s.label}</p><h2>${s.name}<small>${s.about}</small></h2>
+   <div class="track" style="width:${(s.total / MAX * 100).toFixed(1)}%"><div class="bar">${bar}</div><div class="pct">${pct}</div></div>
+   <table>${rows}</table>`;
+  root.appendChild(sec);
+}
+</script>
+</body>
+</html>
