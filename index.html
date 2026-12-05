@@ -7,7 +7,9 @@
 <meta name="description" content="WARP DRIVE: DJs, live instruments and synchronized visuals computed from real physics and mathematics.">
 <meta property="og:title" content="Warp Drive World">
 <meta property="og:description" content="DJs, live instruments and synchronized visuals.">
-<meta property="og:image" content="https://warpdrive.world/show.jpg">
+<meta property="og:image" content="https://warpdrive.world/disc.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://warpdrive.world/disc.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -81,7 +83,7 @@ html{background:var(--void)}body{margin:0}img{max-width:100%}
 .loop{display:block;width:100%;max-width:1400px;margin:0 auto;aspect-ratio:16/9;object-fit:cover;background:#000}
 .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 16px;margin-top:1.8rem}
 .cast figure{margin:0}
-.cast img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.cast img,.cast video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);background:#000}
 .cast figcaption{padding-top:10px;font-size:15px;color:var(--dim)}
 .cast figcaption i{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 .cast figcaption b{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--text);margin-bottom:2px}
@@ -136,14 +138,13 @@ start();window.addEventListener("load",start);document.addEventListener("visibil
   <p class="label">The world</p>
   <h2>Every shape is a piece of real science.</h2>
   <p>The visuals are not drawn. Each object is calculated from an equation, then set in motion by the music. These six are in the show now.</p>
-  <video class="loop inworld" src="disc.mp4" poster="disc.jpg" autoplay muted loop playsinline aria-label="The Warp Drive Disc: a golden disc of fine light lines turning slowly in the dark"></video>
   <div class="cast">
-    <figure><img src="disc.jpg" alt="A golden disc drawn in fine contour lines, glowing at its rim"><figcaption><i>Acoustics</i><b>Warp Drive Disc</b>A vibrating plate of the kind Ernst Chladni studied in 1787, ringing in two patterns at once: four lobes against six. Four to six is the ratio of a perfect fifth.</figcaption></figure>
-    <figure><img src="sci-e8.jpg" alt="A dense ball of golden points of light with rays spreading outward"><figcaption><i>Mathematics · string theory</i><b>E8</b>The 240 roots of E8, a pattern of symmetry that lives in eight dimensions, projected down to three. E8 is the symmetry behind one of the main versions of string theory.</figcaption></figure>
-    <figure><img src="sci-cy.jpg" alt="A violet mesh folded into curved petals and arches"><figcaption><i>String theory</i><b>Calabi-Yau</b>A slice through a Calabi-Yau space, the six-dimensional shape that string theory uses for its hidden dimensions.</figcaption></figure>
-    <figure><img src="cast-spengle.jpg" alt="A tangle of fine blue strands looping through the dark"><figcaption><i>Topology</i><b>Spengle</b>Circles from the Hopf fibration, a way of filling a four-dimensional sphere with rings so that every ring is linked with every other.</figcaption></figure>
-    <figure><img src="sci-gold.jpg" alt="White and violet field lines looping around a bright core"><figcaption><i>Quantum physics</i><b>Gold atom</b>The outer electron waves of a gold atom, calculated with quantum chemistry software and shown ringing after a pulse of light.</figcaption></figure>
-    <figure><img src="sci-bh.jpg" alt="Bright rings spiralling around a black circle"><figcaption><i>General relativity</i><b>Black hole</b>Light bending around a spinning black hole, following Einstein's equations. The sharp inner ring is the photon ring, where light circles before it escapes.</figcaption></figure>
+    <figure><video src="cast-disc.mp4" poster="disc.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A golden disc drawn in fine contour lines, glowing at its rim"></video><figcaption><i>Acoustics</i><b>Warp Drive Disc</b>A vibrating plate of the kind Ernst Chladni studied in 1787, ringing in two patterns at once: four lobes against six. Four to six is the ratio of a perfect fifth.</figcaption></figure>
+    <figure><video src="cast-e8.mp4" poster="sci-e8.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A dense ball of golden points of light with rays spreading outward"></video><figcaption><i>Mathematics · string theory</i><b>E8</b>The 240 roots of E8, a pattern of symmetry that lives in eight dimensions, projected down to three. E8 is the symmetry behind one of the main versions of string theory.</figcaption></figure>
+    <figure><video src="cast-cy.mp4" poster="sci-cy.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A violet mesh folded into curved petals and arches"></video><figcaption><i>String theory</i><b>Calabi-Yau</b>A slice through a Calabi-Yau space, the six-dimensional shape that string theory uses for its hidden dimensions.</figcaption></figure>
+    <figure><video src="cast-spengle.mp4" poster="cast-spengle.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A tangle of fine blue strands looping through the dark"></video><figcaption><i>Topology</i><b>Spengle</b>Circles from the Hopf fibration, a way of filling a four-dimensional sphere with rings so that every ring is linked with every other.</figcaption></figure>
+    <figure><video src="cast-gold.mp4" poster="sci-gold.jpg" autoplay muted loop playsinline preload="metadata" aria-label="White and violet field lines looping around a bright core"></video><figcaption><i>Quantum physics</i><b>Gold atom</b>The outer electron waves of a gold atom, calculated with quantum chemistry software and shown ringing after a pulse of light.</figcaption></figure>
+    <figure><video src="cast-bh.mp4" poster="sci-bh.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Bright rings spiralling around a black circle"></video><figcaption><i>General relativity</i><b>Black hole</b>Light bending around a spinning black hole, following Einstein's equations. The sharp inner ring is the photon ring, where light circles before it escapes.</figcaption></figure>
   </div>
 </div></section>
 
