@@ -50,10 +50,17 @@ td.what{color:var(--dim);font-size:15px}
 td b{font-weight:500}
 .chip{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:9px;vertical-align:-1px}
 footer .wrap{padding-block:2rem 3rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;padding-block:16px}
+.pager a,.pager .off{display:inline-block;min-width:104px;text-align:center;padding:9px 14px;border:1px solid var(--line);background:rgba(13,20,29,.75);color:var(--ice);text-decoration:none}
+.pager a:hover{border-color:var(--ice)}
+.pager a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.pager .off{color:var(--dim);opacity:.4}
+.pager .pos{color:var(--dim)}
 @media (max-width:640px){td.what{display:block;padding-top:0;border-top:0}tr{display:block}td{display:inline-block}td.name{width:50%}}
 </style>
 </head>
 <body>
+<nav class="wrap pager" aria-label="Pages"><span class="off">&larr; Back</span><span class="pos">1 / 2</span><a href="strategy/">Next &rarr;</a></nav>
 <header><div class="wrap">
 <h1><span>WARP DRIVE</span>One night, and where the money goes</h1>
 <p class="lede">A DJ and saxophone show where the visuals and lights follow the music by themselves. Once a month, New York and Los Angeles in turn. This page shows what one night costs and how it is spent.</p>
@@ -89,6 +96,7 @@ footer .wrap{padding-block:2rem 3rem;border-top:1px solid var(--line);font-famil
 </section>
 </div>
 
+<nav class="wrap pager" aria-label="Pages"><span class="off">&larr; Back</span><span class="pos">1 / 2</span><a href="strategy/">Next &rarr;</a></nav>
 <footer><div class="wrap">Figures are planning estimates, December 2026. Percentages are rounded. Private page, please do not forward.</div></footer>
 
 <script>
