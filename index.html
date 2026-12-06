@@ -108,6 +108,22 @@ section[id]{scroll-margin-top:64px}
 .loop.inworld{margin-top:1.8rem;border:1px solid var(--line);max-width:100%}
 .loopbox{position:relative;aspect-ratio:16/9;max-width:1400px;margin:0 auto;background:#000 url(show.jpg) center/cover}
 .loopbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Photo backgrounds: each band sits on a concert photo. Text panels are slightly see-through; videos and pictures stay solid and float above with a shadow. */
+.hero,main>section{background-position:center;background-size:cover;background-repeat:no-repeat}
+.hero{background-image:linear-gradient(rgba(5,8,13,.35),rgba(5,8,13,.55)),url(bg-3699.jpg)}
+#world{background-image:linear-gradient(rgba(5,8,13,.4),rgba(5,8,13,.4)),url(bg-3693.jpg)}
+#show{background-image:linear-gradient(rgba(5,8,13,.4),rgba(5,8,13,.4)),url(bg-3696.jpg)}
+#vision{background-image:linear-gradient(rgba(5,8,13,.4),rgba(5,8,13,.4)),url(bg-3692.jpg)}
+main>section:last-of-type{background-image:linear-gradient(rgba(5,8,13,.4),rgba(5,8,13,.4)),url(bg-3803.jpg)}
+@media (hover:hover) and (min-width:900px){.hero,main>section{background-attachment:fixed}}
+main>section>.wrap,.hero>.wrap{background:rgba(5,8,13,.66);border:1px solid rgba(159,230,245,.10);padding-top:2rem;padding-bottom:2rem;padding-left:clamp(16px,3vw,32px);padding-right:clamp(16px,3vw,32px)}
+main>section{border-top:0}
+.cast video,.cast img,.video,.loopbox,.shot.wide,.watch a{box-shadow:0 16px 44px rgba(0,0,0,.7);background-color:#000}
+.watch a{background:var(--deck)}
+.hero{padding-bottom:2.5rem}
+.bgnote{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);background:rgba(5,8,13,.72);display:inline-block;padding:5px 9px;margin:14px 0 0}
+.bgrow{max-width:1040px;margin:0 auto;padding:0 16px;text-align:right}
 </style>
 </head>
 <body>
@@ -131,6 +147,7 @@ start();window.addEventListener("load",start);document.addEventListener("visibil
     <h1>WARP DRIVE<span>DJS · LIVE INSTRUMENTS · SYNCHRONIZED VISUALS</span></h1>
     <p class="lede">Warp Drive is a show where DJs and live instrumentalists play inside visuals that move in time with the music, beat by beat. Every shape on the screen is computed from real physics and mathematics. Nothing is stock footage.</p>
   </div>
+<div class="bgrow"><span class="bgnote">Background: Moon Hooch live with strings, 2023</span></div>
 </header>
 
 <main>
@@ -146,7 +163,7 @@ start();window.addEventListener("load",start);document.addEventListener("visibil
     <figure><video src="cast-gold.mp4" poster="sci-gold.jpg" autoplay muted loop playsinline preload="metadata" aria-label="White and violet field lines looping around a bright core"></video><figcaption><i>Quantum physics</i><b>Gold atom</b>The outer electron waves of a gold atom, calculated with quantum chemistry software and shown ringing after a pulse of light.</figcaption></figure>
     <figure><video src="cast-bh.mp4" poster="sci-bh.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Bright rings spiralling around a black circle"></video><figcaption><i>General relativity</i><b>Black hole</b>Light bending around a spinning black hole, following Einstein's equations. The sharp inner ring is the photon ring, where light circles before it escapes.</figcaption></figure>
   </div>
-</div></section>
+</div><div class="bgrow"><span class="bgnote">Background: Moon Hooch live with strings, 2023</span></div></section>
 
 <section id="show"><div class="wrap">
   <p class="label">Where we are</p>
@@ -158,11 +175,7 @@ start();window.addEventListener("load",start);document.addEventListener("visibil
     <a href="https://youtu.be/qkDMvnzL3Vs" target="_blank" rel="noopener"><img src="cube.jpg" alt="A cyan cube within a cube projected behind the DJ booth"><div><b>Teaser, wide</b><small>YouTube · horizontal</small></div></a>
     <a href="https://youtube.com/shorts/ul1OLX-Z-LU" target="_blank" rel="noopener"><img src="sax.jpg" alt="WENZL playing saxophone in front of a blue projected grid"><div><b>Teaser, vertical</b><small>YouTube Shorts · for phones</small></div></a>
   </div>
-  <div class="facts">
-    <div><b>17,769</b><span>views in the first 17 hours of the first light-show post on Instagram (1 Dec 2026)</span></div>
-    <div><b>275,926</b><span>monthly listeners on Spotify (August 2026)</span></div>
-  </div>
-</div></section>
+</div><div class="bgrow"><span class="bgnote">Background: Moon Hooch live with strings, 2023</span></div></section>
 
 <section id="vision"><div class="wrap">
   <p class="label">Where we want to be</p>
@@ -170,7 +183,7 @@ start();window.addEventListener("load",start);document.addEventListener("visibil
   <p>The visuals are computed by our own software, so they can be rendered at any size, for any screen, without losing detail. What changes between a warehouse and a stadium is the room, the screens and the crew. The show is already written.</p>
   <div class="shot wide"><img src="stage-close.jpg" alt="Concept image: the golden Warp Drive Disc on a giant stage screen, with a DJ and a saxophone player in silhouette and a crowd holding up phones"></div>
   <p class="dim" style="margin-top:1rem">This one picture is a concept image made with AI, to show the scale we are aiming for. Everything else on this page is real: footage of the first show and frames from the visuals that ran in it.</p>
-</div></section>
+</div><div class="bgrow"><span class="bgnote">Background: Moon Hooch live with strings, 2023</span></div></section>
 
 <section><div class="wrap">
   <p class="label">How we get there</p>
@@ -181,10 +194,11 @@ start();window.addEventListener("load",start);document.addEventListener("visibil
     <li><b>Next</b><span>The first ticketed Warp Drive night.</span></li>
     <li><b>Mid-2029</b><span>The goal: one million people, in rooms and on the live stream.</span></li>
   </ol>
-</div></section>
+</div><div class="bgrow"><span class="bgnote">Background: Moon Hooch live with strings, 2023</span></div></section>
 </main>
 
 <footer><div class="wrap">
+  <p>Background photographs are from past Moon Hooch shows with a live string ensemble (2023): live instruments and dance music in one room, the lane Warp Drive continues. They are not Warp Drive nights. Photographer unknown to us. If these are your photos, write to us and we will credit you.</p>
   <p>WENZL is a DJ, saxophonist and producer in Los Angeles, co-founder of Moon Hooch and the inventor of the traffic cone saxophone.</p>
   <p>Instagram: <a href="https://www.instagram.com/trafficconesaxman/" target="_blank" rel="noopener">@trafficconesaxman</a></p>
 </div></footer>
