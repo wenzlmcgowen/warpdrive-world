@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Warp Drive: the posting system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same look as warpdrive.world: one dark column, ice-blue accent, gold labels. The only colour beyond that is the six spending chunks. */
+:root{
+  color-scheme: dark;
+  --void:#05080d; --deck:#0d141d; --line:#1e2a38; --ice:#9fe6f5; --gold:#e8c66a; --text:#e9f1f6; --dim:#8fa3b3;
+  --display:"Syne","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+}
+*{box-sizing:border-box}
+/* the Warp Drive disc sits behind the whole page, dimmed so the text stays readable */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("https://warpdrive.world/disc.jpg") center 30%/cover no-repeat;opacity:.62}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,13,.15),rgba(5,8,13,.6) 75%)}
+body{margin:0;background:var(--void);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{padding-block:3rem 2.5rem}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,7vw,4.6rem);line-height:.98;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1 span{display:block;font-weight:600;font-size:clamp(.8rem,2.1vw,1.3rem);letter-spacing:.3em;line-height:1.5;color:var(--ice);margin-bottom:1.1em}
+.lede{max-width:38em;font-size:1.15rem;margin:1.4rem 0 0}
+section{padding-block:3rem;border-top:1px solid var(--line)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 .8rem}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.2vw,2.4rem);line-height:1.05;margin:0 0 .4rem;text-wrap:balance}
+h2 small{font-family:var(--mono);font-weight:500;font-size:.55em;color:var(--ice);margin-left:.5em;white-space:nowrap}
+p{max-width:40em;margin:0 0 1rem}
+.dim{color:var(--dim)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:1.6rem;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-family:var(--mono);font-weight:500;font-size:1.5rem;color:var(--ice);font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--dim)}
+.track{margin-top:1.4rem}
+.bar,.pct{display:flex;gap:2px}
+.bar{height:48px}
+.seg{border-radius:4px;min-width:3px}
+.pct{margin-top:6px;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--text)}
+.pct div{text-align:center;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin-top:1.4rem}
+td{padding:10px 12px 10px 0;vertical-align:top;border-top:1px solid var(--line)}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.what{color:var(--dim);font-size:15px}
+td b{font-weight:500}
+.chip{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:9px;vertical-align:-1px}
+footer .wrap{padding-block:2rem 3rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;padding-block:16px}
+.pager a,.pager .off{display:inline-block;min-width:104px;text-align:center;padding:9px 14px;border:1px solid var(--line);background:rgba(13,20,29,.75);color:var(--ice);text-decoration:none}
+.pager a:hover{border-color:var(--ice)}
+.pager a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.pager .off{color:var(--dim);opacity:.4}
+.pager .pos{color:var(--dim)}
+@media (max-width:640px){td.what{display:block;padding-top:0;border-top:0}tr{display:block}td{display:inline-block}td.name{width:50%}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:1.6rem}
+.card{background:rgba(13,20,29,.82);border:1px solid var(--line);padding:18px 20px 20px}
+.card h3{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 .2rem;line-height:1.2}
+.card .amt{font-family:var(--mono);color:var(--ice);font-size:1.3rem;font-variant-numeric:tabular-nums;margin:0 0 .7rem}
+.card dl{margin:0}
+.card dt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:.8rem}
+.card dd{margin:.15rem 0 0;font-size:15.5px;line-height:1.5}
+ul.plain{margin:0;padding-left:1.1em;max-width:44em}
+ul.plain li{margin:.35rem 0}
+.quote{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.3;max-width:30em;margin:0}
+.warn .label{color:#f0a36b}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.6rem;counter-reset:st}
+.step{background:rgba(13,20,29,.86);border:1px solid var(--line);padding:14px 16px 16px;counter-increment:st}
+.step::before{content:counter(st);font-family:var(--mono);font-size:1.3rem;color:var(--ice);display:block;margin-bottom:.3rem}
+.step b{display:block;font-family:var(--display);font-weight:600;font-size:1.02rem;line-height:1.2;margin-bottom:.35rem}
+.step span{font-size:14.5px;line-height:1.45;color:var(--text)}
+.step.gate{border-color:var(--gold)}
+.step.gate::before{color:var(--gold)}
+.me{background:var(--gold);color:#1a1405;font-family:var(--mono);font-size:13px;padding-block:8px}
+</style>
+</head>
+<body>
+<nav class="wrap pager" aria-label="Pages"><a href="../strategy/">&larr; Back</a><span class="pos">3 / 3</span><span class="off">Next &rarr;</span></nav>
+<header><div class="wrap">
+<h1><span>WARP DRIVE</span>The posting system</h1>
+<p class="lede">Viral Sound Machine is the system Wenzl built to run his own social accounts. Clips go in at one end, a person approves them, and the system posts them on schedule. Warp Drive will use it from the first night, and it is the first piece of the larger system we plan to sell.</p>
+<div class="facts">
+<div><b>2.2M</b><span>followers on the main account it was built to run</span></div>
+<div><b>1 yes</b><span>from a person before anything goes out</span></div>
+<div><b>1 night</b><span>of film becomes a month of clips</span></div>
+</div>
+</div></header>
+
+<div class="wrap">
+<section>
+<p class="label">How it works</p>
+<h2>From a clip to a post, in five steps</h2>
+<div class="flow">
+<div class="step"><b>Clips come in</b><span>Finished clips are dropped into one shared folder. Nothing else is needed from the person who made them.</span></div>
+<div class="step"><b>The system prepares them</b><span>It picks up each new clip, gets it ready for each platform and puts it in a queue with its caption.</span></div>
+<div class="step gate"><b>A person approves</b><span>Every clip waits on a review screen. A person looks at it and answers yes or no. Nothing is posted without a yes.</span></div>
+<div class="step"><b>The scheduler picks</b><span>Each account has its own mix, set in percentages, for example show clips, saxophone clips and event announcements. The scheduler fills each day from the approved clips to match that mix.</span></div>
+<div class="step"><b>It posts</b><span>The clip goes out to that account's platforms at the planned time, and the system keeps a record of what went where.</span></div>
+</div>
+</section>
+
+<section>
+<p class="label">Why the approval step matters</p>
+<h2>The machine does the work, a person keeps the judgement</h2>
+<p>Fully automatic posting is how accounts lose their voice, or post something that should never have gone out. Here the system does everything that is repetitive, and a person decides what is good enough to carry the name. Approving a week of posts takes minutes, where preparing and posting them by hand takes hours.</p>
+</section>
+
+<section>
+<p class="label">What it does for Warp Drive</p>
+<h2>Every night keeps selling the next one</h2>
+<ul class="plain">
+<li><b>Film in, posts out:</b> every night is filmed. The clips from that film go into the folder and feed the Warp Drive accounts until the next night.</li>
+<li><b>Many pages, one person:</b> the Warp Drive accounts and the local event pages in New York and Los Angeles all run from the same queue. That is why one part-time person can be responsible for all of them.</li>
+<li><b>Teachable:</b> the person hired for social media is trained on this system. If they can run it after a short training, so can the team of any other event brand.</li>
+</ul>
+</section>
+
+<section>
+<p class="label">Where it stands</p>
+<h2>What works today, and what does not yet</h2>
+<ul class="plain">
+<li><b>Built and used:</b> the shared folder, the review screen, the per-account content mix and the scheduler. It has posted for Wenzl's own accounts.</li>
+<li><b>Paused right now:</b> posting is switched off while it is connected to Instagram trial reels, which show a clip to new viewers first. That connection is the next step.</li>
+<li><b>Not built yet:</b> logins for other teams, and a results screen that shows which clips sold tickets. Today it runs on one computer for one owner.</li>
+</ul>
+</section>
+
+<section>
+<p class="label">Why this has value</p>
+<h2>An event brand, and the system that runs it</h2>
+<p>Warp Drive is two things at once: the nights, and the working systems behind them. Software alone has become cheap to write. A system that has already run real accounts and real nights, with the people trained on it, is much harder to copy. The posting system is the part that exists first. The promotion, team and show systems on the previous page are built the same way: used on our own nights first, sold after they are proven.</p>
+</section>
+</div>
+<nav class="wrap pager" aria-label="Pages"><a href="../strategy/">&larr; Back</a><span class="pos">3 / 3</span><span class="off">Next &rarr;</span></nav>
+<footer><div class="wrap">December 2026. Private page, please do not forward.</div></footer>
+
+</body>
+</html>
