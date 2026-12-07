@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Warp Drive: how it makes money</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same look as warpdrive.world: one dark column, ice-blue accent, gold labels. The only colour beyond that is the six spending chunks. */
+:root{
+  color-scheme: dark;
+  --void:#05080d; --deck:#0d141d; --line:#1e2a38; --ice:#9fe6f5; --gold:#e8c66a; --text:#e9f1f6; --dim:#8fa3b3;
+  --display:"Syne","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef;
+}
+*{box-sizing:border-box}
+/* the Warp Drive disc sits behind the whole page, dimmed so the text stays readable */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("https://warpdrive.world/disc.jpg") center 30%/cover no-repeat;opacity:.62}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,13,.15),rgba(5,8,13,.6) 75%)}
+body{margin:0;background:var(--void);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{padding-block:3rem 2.5rem}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,7vw,4.6rem);line-height:.98;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1 span{display:block;font-weight:600;font-size:clamp(.8rem,2.1vw,1.3rem);letter-spacing:.3em;line-height:1.5;color:var(--ice);margin-bottom:1.1em}
+.lede{max-width:38em;font-size:1.15rem;margin:1.4rem 0 0}
+section{padding-block:3rem;border-top:1px solid var(--line)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 .8rem}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.2vw,2.4rem);line-height:1.05;margin:0 0 .4rem;text-wrap:balance}
+h2 small{font-family:var(--mono);font-weight:500;font-size:.55em;color:var(--ice);margin-left:.5em;white-space:nowrap}
+p{max-width:40em;margin:0 0 1rem}
+.dim{color:var(--dim)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:1.6rem;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-family:var(--mono);font-weight:500;font-size:1.5rem;color:var(--ice);font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--dim)}
+.track{margin-top:1.4rem}
+.bar,.pct{display:flex;gap:2px}
+.bar{height:48px}
+.seg{border-radius:4px;min-width:3px}
+.pct{margin-top:6px;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--text)}
+.pct div{text-align:center;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin-top:1.4rem}
+td{padding:10px 12px 10px 0;vertical-align:top;border-top:1px solid var(--line)}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.what{color:var(--dim);font-size:15px}
+td b{font-weight:500}
+.chip{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:9px;vertical-align:-1px}
+footer .wrap{padding-block:2rem 3rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;padding-block:16px}
+.pager a,.pager .off{display:inline-block;min-width:104px;text-align:center;padding:9px 14px;border:1px solid var(--line);background:rgba(13,20,29,.75);color:var(--ice);text-decoration:none}
+.pager a:hover{border-color:var(--ice)}
+.pager a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.pager .off{color:var(--dim);opacity:.4}
+.pager .pos{color:var(--dim)}
+@media (max-width:640px){td.what{display:block;padding-top:0;border-top:0}tr{display:block}td{display:inline-block}td.name{width:50%}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:1.6rem}
+.card{background:rgba(13,20,29,.82);border:1px solid var(--line);padding:18px 20px 20px}
+.card h3{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:0 0 .2rem;line-height:1.2}
+.card .amt{font-family:var(--mono);color:var(--ice);font-size:1.3rem;font-variant-numeric:tabular-nums;margin:0 0 .7rem}
+.card dl{margin:0}
+.card dt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:.8rem}
+.card dd{margin:.15rem 0 0;font-size:15.5px;line-height:1.5}
+ul.plain{margin:0;padding-left:1.1em;max-width:44em}
+ul.plain li{margin:.35rem 0}
+.quote{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.3;max-width:30em;margin:0}
+.warn .label{color:#f0a36b}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:1.6rem;counter-reset:st}
+.step{background:rgba(13,20,29,.86);border:1px solid var(--line);padding:14px 16px 16px;counter-increment:st}
+.step::before{content:counter(st);font-family:var(--mono);font-size:1.3rem;color:var(--ice);display:block;margin-bottom:.3rem}
+.step b{display:block;font-family:var(--display);font-weight:600;font-size:1.02rem;line-height:1.2;margin-bottom:.35rem}
+.step span{font-size:14.5px;line-height:1.45;color:var(--text)}
+.step.gate{border-color:var(--gold)}
+.step.gate::before{color:var(--gold)}
+.me{background:var(--gold);color:#1a1405;font-family:var(--mono);font-size:13px;padding-block:8px}
+</style>
+</head>
+<body>
+<nav class="wrap pager" aria-label="Pages"><a href="../">&larr; Back</a><span class="pos">5 / 5</span><span class="off">Next &rarr;</span></nav>
+<header><div class="wrap">
+<h1><span>WARP DRIVE</span>How it makes money</h1>
+<p class="lede">The $200,000 pays for a first year of filmed nights and a growing audience. This page lists where money comes back, in the order each source can start: the night, the room, the footage, the community. Only the first group is counted in the plan. The rest is listed as what it is: doors that open once the nights and the footage exist.</p>
+<div class="facts">
+<div><b>$30</b><span>a ticket</span></div>
+<div><b>$9,000</b><span>from 300 paid tickets, before the seller's fifth</span></div>
+<div><b>$7,600 to $9,800</b><span>what one night costs</span></div>
+</div>
+</div></header>
+
+<div class="wrap">
+<section>
+<p class="label">From the first night, counted in the plan</p>
+<h2>Tickets and merchandise</h2>
+<ul class="plain">
+<li><b>Tickets:</b> $30 each. A night with 300 paid tickets takes in about what the night costs. That is the mark the second part of the money is tied to.</li>
+<li><b>Merchandise:</b> sold online with the ticket and at a table on the night, from night one. Moon Hooch has sold merchandise at its shows for fifteen years, and it is a large part of how the band earns. First run: $1,500.</li>
+</ul>
+</section>
+
+<section>
+<p class="label">From the room, not counted</p>
+<h2>Tables, memberships and private nights</h2>
+<p>These grow with the same crowd the tickets build. What the show keeps from tables and the bar depends on the deal with each club, so none of it is in the numbers.</p>
+<ul class="plain">
+<li><b>Tables:</b> reserved tables with a view of the screen, sold per night to groups.</li>
+<li><b>Memberships:</b> a yearly pass with a table at every night in one city, for people and companies who want to host their guests at Warp Drive. Backers get theirs as part of backing it.</li>
+<li><b>Season tickets:</b> one price for all six nights in a city, paid up front.</li>
+<li><b>A share of the bar:</b> asked for once a night has proven it fills the room.</li>
+<li><b>Private and company nights:</b> the full show booked for a launch, a conference or a party.</li>
+<li><b>Festivals and other cities:</b> the show booked as an act, for a fee, with the system travelling in two cases.</li>
+<li><b>Live streams:</b> a paid stream of the night for people who are not in the city.</li>
+</ul>
+</section>
+
+<section>
+<p class="label">From the footage, not counted</p>
+<h2>Every filmed night is also a showreel</h2>
+<p>Each night is filmed with two cameras. The same footage that sells the next night shows brands what a video with this show looks like.</p>
+<ul class="plain">
+<li><b>Sponsored videos:</b> a brand pays for a film made with the show. Wenzl was once approached by a car brand with $150,000 for one video. Next year the show can be filmed in a warehouse with cars and an LED wall, which gives exactly the footage a car brand wants to see first.</li>
+<li><b>Sponsored nights:</b> a brand pays to be part of a night, once the nights have a proven crowd.</li>
+<li><b>Clips:</b> the short videos from every night. Their job is to sell tickets and to bring brands in, more than to earn by themselves.</li>
+</ul>
+</section>
+
+<section>
+<p class="label">From the community, not counted</p>
+<h2>What a real community makes possible</h2>
+<p>Warp Drive does not only build a show. It builds the community around it, with one person responsible for it from the start. Once people make things with the brand and with each other, more lines open.</p>
+<ul class="plain">
+<li><b>A collectable line:</b> many designs, each one a real piece of physics drawn in the show's own style, each with a page that explains it.</li>
+<li><b>Fashion:</b> the same designs beyond show merchandise.</li>
+<li><b>Music:</b> releases made with the DJs and musicians who play the nights in the first year.</li>
+<li><b>Sounds and visuals:</b> the show's own sounds, built from the physics of gold and atoms, and its visuals, sold as packs to producers and to people who run screens.</li>
+<li><b>Contests and making things together:</b> people design in the show's style and make music with its sounds. The winners are printed, played and sold at a night.</li>
+<li><b>Classes:</b> the physics behind the pictures, taught simply, online and before a night.</li>
+<li><b>The system:</b> the software that runs the visuals, the lights and the promotion, taught and licensed to other artists and rooms.</li>
+<li><b>More cities:</b> a local host runs a Warp Drive night with the system and the brand, and pays a share.</li>
+</ul>
+</section>
+
+<section>
+<p class="label">Said plainly</p>
+<p class="quote">Only tickets and merchandise are in the numbers. Everything else on this page is a door, and none of it is promised. The first year exists to open them: twelve filmed nights, a crowd in two cities, and footage worth showing.</p>
+</section>
+</div>
+
+<nav class="wrap pager" aria-label="Pages"><a href="../">&larr; Back</a><span class="pos">5 / 5</span><span class="off">Next &rarr;</span></nav>
+<footer><div class="wrap">Figures are planning estimates, December 2026. Private page, please do not forward.</div></footer>
+</body>
+</html>
