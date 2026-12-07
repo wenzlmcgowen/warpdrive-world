@@ -106,7 +106,7 @@ section[id]{scroll-margin-top:64px}
 .shot.wide{margin-top:1.8rem;border:1px solid var(--line)}
 .shot .tag{position:absolute;left:12px;bottom:12px;top:auto;right:auto;max-width:calc(100% - 24px);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(5,8,13,.78);color:var(--text);padding:4px 8px;border:1px solid var(--line)}
 .loop.inworld{margin-top:1.8rem;border:1px solid var(--line);max-width:100%}
-.loopbox{position:relative;aspect-ratio:16/9;max-width:1400px;margin:0 auto;background:#000 url(show.jpg) center/cover}
+.loopbox{position:relative;aspect-ratio:16/9;max-width:1400px;margin:0 auto;background:#000}
 .loopbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* Photo backgrounds: each band sits on a concert photo. Text panels are slightly see-through; videos and pictures stay solid and float above with a shadow. */
@@ -134,7 +134,7 @@ main>section{border-top:0}
   <a class="cta" href="https://youtu.be/ZAjWIIE8XNM" target="_blank" rel="noopener">Watch the set</a>
 </div></nav>
 <header class="hero">
-  <div class="loopbox" role="img" aria-label="Footage from the first Warp Drive show, cutting between many looks: green and blue projected rings and cubes, saxophone, red projections, white light beams, and jets of white fog firing as the music drops"><video id="va" muted playsinline autoplay preload="auto" poster="show.jpg" src="looks-a4.mp4"></video><video id="vb" muted playsinline preload="auto" style="opacity:0"></video></div>
+  <div class="loopbox" role="img" aria-label="Footage from the first Warp Drive show, cutting between many looks: green and blue projected rings and cubes, saxophone, red projections, white light beams, and jets of white fog firing as the music drops"><video id="va" muted playsinline autoplay preload="auto" src="looks-a4.mp4"></video><video id="vb" muted playsinline preload="auto" style="opacity:0"></video></div>
 <script>
 (function(){var srcs=["looks-a4.mp4","looks-b4.mp4"],v=[document.getElementById("va"),document.getElementById("vb")],cur=0,i=0;
 v[0].removeAttribute("autoplay");v[1].src=srcs[1];v[1].load();
