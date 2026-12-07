@@ -24,7 +24,7 @@ button{font:inherit;color:var(--ice);background:rgba(13,20,29,.8);border:1px sol
 <div id="line"></div><div id="meter"></div>
 <div class="top"><div><b id="no">No. 1</b><span id="nt"></span></div><div class="step"><button id="bp" aria-label="Test beep" style="font-size:13px;padding:0 10px">beep</button><button id="dn" aria-label="Previous piece">&minus;</button><button id="up" aria-label="Next piece">+</button></div></div>
 <button id="go">Tap to start<br><small style="font-size:13px;color:#8fa3b3">uses the camera and the speaker</small></button>
-<div class="bot"><span id="msg">Hold the line over the pattern and move slowly. The note stays, the colour of the sound changes. Turn the ringer on and the volume up.</span> <span id="err"></span><br><span id="dbg" style="color:#9fe6f5"></span><br>You should hear one short beep when you tap start. The picture never leaves this phone.</div>
+<div class="bot"><span id="msg">Hold the line close over the dots of a Warp Drive piece and move slowly. It only sounds on the dot pattern. The line turns cyan when it has found one.</span> <span id="err"></span><br><span id="dbg" style="color:#9fe6f5"></span><br>You should hear one short beep when you tap start. The picture never leaves this phone.</div>
 <script>
 /* Warp Drive picture-to-sound engine (2026-12-06, Wenzl's idea). Shared by the merchandise page (reads the picture under the pointer)
    and the scan page (reads the phone camera). Nothing is a recording: a line of brightness values becomes ONE turn of the sound wave.
@@ -73,14 +73,37 @@ const v = document.getElementById("v"), cv = document.createElement("canvas"); c
 function label() { document.getElementById("no").textContent = "No. " + n; document.getElementById("nt").textContent = "its note: " + WD.note(n)[0]; if (on) WD.start(n); }
 document.getElementById("up").onclick = () => { n++; label(); }; document.getElementById("dn").onclick = () => { n = Math.max(1, n - 1); label(); }; label();
 document.getElementById("bp").onclick = () => { WD.start(n); WD.beep(); };
+/* Only answer to a Warp Drive pattern. Our prints are dots on an even grid, so a line across them repeats at one fixed step, and it does so
+   both across and down. gridness() measures how strongly a line repeats (1 = perfectly, 0 = not at all) and at what step.
+   The sound opens only when both directions repeat clearly at about the same step. This is a gate for even dot grids, not yet recognition of one design. */
+const sq = document.createElement("canvas"); sq.width = sq.height = 128; const sx = sq.getContext("2d", { willReadFrequently: true });
+function gridness(v) {
+  const N = v.length, d = new Float32Array(N); let e = 0;
+  for (let i = 0; i < N; i++) { let m = 0, c = 0; for (let j = Math.max(0, i - 12); j <= Math.min(N - 1, i + 12); j++) { m += v[j]; c++; } d[i] = v[i] - m / c; e += d[i] * d[i]; }
+  if (e / N < 0.0004) return [0, 0];                                             // nearly flat: nothing printed here
+  let best = 0, lag = 0, dipped = false, prev = 1;
+  for (let L = 2; L <= 40; L++) { let r = 0; for (let i = 0; i + L < N; i++) r += d[i] * d[i + L]; r /= e * (N - L) / N;
+    if (r < 0.15) dipped = true; if (dipped && r > best && r >= prev) { best = r; lag = L; } prev = r; }
+  return [best, lag];
+}
+let hits = 0, open = false;
 function tick() {
   if (on && v.videoWidth) {
-    const w = v.videoWidth * 0.5, h = Math.max(8, v.videoHeight * 0.02);      // a band across the middle of the camera picture
+    const w = v.videoWidth * 0.5, h = Math.max(8, v.videoHeight * 0.02);      // a band across the middle of the camera picture: this is what sounds
     cx.drawImage(v, (v.videoWidth - w) / 2, (v.videoHeight - h) / 2, w, h, 0, 0, 256, 8);
     const d = cx.getImageData(0, 0, 256, 8).data, lum = new Float32Array(256);
     for (let x = 0; x < 256; x++) { let a = 0; for (let y = 0; y < 8; y++) { const p = (y * 256 + x) * 4; a += d[p] + d[p + 1] + d[p + 2]; } lum[x] = a / 6120; }
-    const lv = WD.feed(lum); document.getElementById("meter").style.width = (lv * 60) + "%";
-    document.getElementById("dbg").textContent = "sound: " + WD.state() + " · pattern strength: " + Math.round(lv * 100) + "%";
+    const s = Math.min(v.videoWidth, v.videoHeight) * 0.3;                     // a square in the middle: this is what gets checked
+    sx.drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, 0, 0, 128, 128);
+    const q = sx.getImageData(0, 0, 128, 128).data, row = new Float32Array(128), col = new Float32Array(128);
+    for (let i = 0; i < 128; i++) { let a = 0, b = 0; for (let k = 62; k < 66; k++) { const p = (k * 128 + i) * 4, r = (i * 128 + k) * 4; a += q[p] + q[p + 1] + q[p + 2]; b += q[r] + q[r + 1] + q[r + 2]; } row[i] = a / 3060; col[i] = b / 3060; }
+    const [gx, lx] = gridness(row), [gy, ly] = gridness(col);
+    const found = gx > 0.45 && gy > 0.45 && lx > 0 && ly > 0 && Math.abs(lx - ly) <= 0.35 * Math.max(lx, ly);
+    hits = found ? Math.min(6, hits + 1) : Math.max(0, hits - 1); if (hits >= 3) open = true; if (hits === 0) open = false;
+    let lv = 0; if (open) lv = WD.feed(lum); else WD.stop();
+    document.getElementById("line").style.background = open ? "#33edfa" : "#5d6b78"; document.getElementById("line").style.boxShadow = open ? "0 0 10px #33edfa" : "none";
+    document.getElementById("meter").style.width = (lv * 60) + "%";
+    document.getElementById("dbg").textContent = (open ? "Warp Drive pattern found" : "no pattern here") + " · grid " + Math.round(gx * 100) + " / " + Math.round(gy * 100) + " · step " + lx + " / " + ly;
   }
   setTimeout(tick, 50);
 }
