@@ -60,12 +60,13 @@ const WD = (() => {
     prev = { re, im }; osc.setPeriodicWave(ac.createPeriodicWave(re, im));
     const level = Math.min(1, pk * 3.5); g.gain.setTargetAtTime(0.22 * level, ac.currentTime, 0.05); return level;
   }
+  function bend(cents) { if (osc) osc.detune.setTargetAtTime(Math.max(-100, Math.min(100, cents)), ac.currentTime, 0.1); }   // a small drift round the piece's own note
   function stop() { if (g) g.gain.setTargetAtTime(0, ac.currentTime, 0.12); prev = null; }
   function ping(n) {                         // the plain note of a piece, two seconds
     start(n); const re = new Float32Array([0, 1, .4, .2, .1]), im = new Float32Array(5); osc.setPeriodicWave(ac.createPeriodicWave(re, im));
     const t = ac.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
   }
-  return { note, start, feed, stop, ping, beep, state: () => ac ? ac.state : "off" };
+  return { note, start, feed, stop, ping, beep, bend, state: () => ac ? ac.state : "off" };
 })();
 
 let n = Math.max(1, parseInt(new URLSearchParams(location.search).get("n")) || 1), on = false;
@@ -86,7 +87,21 @@ function gridness(v) {
     if (r < 0.15) dipped = true; if (dipped && r > best && r >= prev) { best = r; lag = L; } prev = r; }
   return [best, lag];
 }
-let hits = 0, open = false;
+/* Drift: inside a design the waves are not everywhere the same length. wavelen() measures, along the sounding line, how many dot steps one wave is long.
+   Counting in dot steps makes it independent of how far away the phone is held. Where the waves are shorter than usual for this piece the note bends up
+   a little, where they are longer it bends down: at most a semitone, always round the piece's own note. */
+function wavelen(v) {
+  const N = v.length, [g, step] = gridness(v); if (g < 0.3 || step < 2) return 0;
+  const d = new Float32Array(N), env = new Float32Array(N);
+  for (let i = 0; i < N; i++) { let m = 0, c = 0; for (let j = Math.max(0, i - step); j <= Math.min(N - 1, i + step); j++) { m += v[j]; c++; } d[i] = Math.abs(v[i] - m / c); }
+  let mean = 0; for (let i = 0; i < N; i++) { let m = 0, c = 0; for (let j = Math.max(0, i - step); j <= Math.min(N - 1, i + step); j++) { m += d[j]; c++; } env[i] = m / c; mean += env[i]; }
+  mean /= N; let e = 0; for (let i = 0; i < N; i++) { env[i] -= mean; e += env[i] * env[i]; } if (e === 0) return 0;
+  let best = 0, lag = 0, dipped = false, prev = 1;
+  for (let L = 2 * step; L <= 120; L++) { let r = 0; for (let i = 0; i + L < N; i++) r += env[i] * env[i + L]; r /= e * (N - L) / N;
+    if (r < 0.1) dipped = true; if (dipped && r > best && r >= prev) { best = r; lag = L; } prev = r; }
+  return best > 0.3 ? lag / step : 0;
+}
+let hits = 0, open = false, usual = 0, drift = 0;
 function tick() {
   if (on && v.videoWidth) {
     const w = v.videoWidth * 0.5, h = Math.max(8, v.videoHeight * 0.02);      // a band across the middle of the camera picture: this is what sounds
@@ -101,9 +116,12 @@ function tick() {
     const found = gx > 0.45 && gy > 0.45 && lx > 0 && ly > 0 && Math.abs(lx - ly) <= 0.35 * Math.max(lx, ly);
     hits = found ? Math.min(6, hits + 1) : Math.max(0, hits - 1); if (hits >= 3) open = true; if (hits === 0) open = false;
     let lv = 0; if (open) lv = WD.feed(lum); else WD.stop();
+    const wl = open ? wavelen(lum) : 0;
+    if (wl) { usual = usual ? 0.97 * usual + 0.03 * wl : wl; drift = 0.7 * drift + 0.3 * Math.max(-100, Math.min(100, 300 * Math.log2(usual / wl))); } else drift *= 0.8;
+    if (!open) usual = 0; WD.bend(drift);
     document.getElementById("line").style.background = open ? "#33edfa" : "#5d6b78"; document.getElementById("line").style.boxShadow = open ? "0 0 10px #33edfa" : "none";
     document.getElementById("meter").style.width = (lv * 60) + "%";
-    document.getElementById("dbg").textContent = (open ? "Warp Drive pattern found" : "no pattern here") + " · grid " + Math.round(gx * 100) + " / " + Math.round(gy * 100) + " · step " + lx + " / " + ly;
+    document.getElementById("dbg").textContent = (open ? "Warp Drive pattern found" : "no pattern here") + " · grid " + Math.round(gx * 100) + " / " + Math.round(gy * 100) + " · step " + lx + " / " + ly + (open ? " · drift " + (drift >= 0 ? "+" : "") + Math.round(drift) + " cents" : "");
   }
   setTimeout(tick, 50);
 }
