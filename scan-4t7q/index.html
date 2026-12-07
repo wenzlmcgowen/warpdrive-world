@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Warp Drive: play a piece</title>
+<style>
+/* One screen: the camera fills it, a cyan line in the middle shows what is being played. */
+:root{color-scheme:dark;--ice:#9fe6f5;--cy:#33edfa;--text:#e9f1f6;--dim:#8fa3b3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05080d;color:var(--text);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#line{position:fixed;left:20%;right:20%;top:50%;height:2px;background:var(--cy);box-shadow:0 0 10px var(--cy);opacity:.9}
+#meter{position:fixed;left:20%;top:calc(50% + 10px);height:3px;width:0;background:var(--cy);opacity:.6;transition:width .08s}
+.top,.bot{position:fixed;left:0;right:0;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));background:rgba(5,8,13,.72)}
+.top{top:0;padding-top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bot{bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.45;color:var(--dim)}
+.top b{font-size:20px;letter-spacing:.02em}.top span{font-size:14px;color:var(--ice);display:block}
+.step{display:flex;gap:8px}
+button{font:inherit;color:var(--ice);background:rgba(13,20,29,.8);border:1px solid #2a3a4c;min-width:48px;min-height:48px;font-size:22px}
+#go{position:fixed;inset:0;margin:auto;width:min(300px,80vw);height:96px;font-size:20px;border-color:var(--cy);color:#fff;background:rgba(5,8,13,.85)}
+#err{color:#ffb4a8}
+</style></head><body>
+<video id="v" playsinline muted autoplay></video>
+<div id="line"></div><div id="meter"></div>
+<div class="top"><div><b id="no">No. 1</b><span id="nt"></span></div><div class="step"><button id="dn" aria-label="Previous piece">&minus;</button><button id="up" aria-label="Next piece">+</button></div></div>
+<button id="go">Tap to start<br><small style="font-size:13px;color:#8fa3b3">uses the camera and the speaker</small></button>
+<div class="bot"><span id="msg">Hold the line over the pattern and move slowly. The note stays, the colour of the sound changes. Turn the ringer on and the volume up.</span> <span id="err"></span><br>The picture never leaves this phone.</div>
+<script>
+/* Warp Drive picture-to-sound engine (2026-12-06, Wenzl's idea). Shared by the merchandise page (reads the picture under the pointer)
+   and the scan page (reads the phone camera). Nothing is a recording: a line of brightness values becomes ONE turn of the sound wave.
+   Every piece has ONE fixed pitch, taken from its number, always the same. Moving over the pattern only changes the tone colour.
+   The pitches are the notes of one chord (his voicing: C, G, upper E flat, the D beside it, G on top, sometimes F), so any pieces sound good together. */
+const WD = (() => {
+  const V = [["C", 130.81], ["G", 196.00], ["E flat", 311.13], ["D", 293.66], ["G", 392.00], ["C", 261.63], ["F", 349.23]];
+  const H = 40; let ac, osc, g, lp, prev = null;
+  const note = n => V[(Math.max(1, n) - 1) % V.length];
+  function start(n) {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume();
+    if (!osc) { osc = ac.createOscillator(); g = ac.createGain(); g.gain.value = 0; lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 6000;
+      osc.connect(g); g.connect(lp); lp.connect(ac.destination); osc.start(); }
+    osc.frequency.setValueAtTime(note(n)[1], ac.currentTime); prev = null;
+  }
+  function feed(lum) {                       // lum: brightness values 0..1 along one line, any length
+    if (!osc) return 0; const N = lum.length; let mean = 0; for (let i = 0; i < N; i++) mean += lum[i]; mean /= N;
+    const re = new Float32Array(H + 1), im = new Float32Array(H + 1); let pk = 0;
+    for (let i = 0; i < N; i++) pk = Math.max(pk, Math.abs(lum[i] - mean));
+    for (let h = 1; h <= H; h++) { let a = 0, b = 0;
+      for (let i = 0; i < N; i++) { const v = (lum[i] - mean) * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / N)), p = 2 * Math.PI * h * i / N; a += v * Math.cos(p); b += v * Math.sin(p); }
+      re[h] = a / N; im[h] = b / N; }
+    re[1] += 0.02;                           // always a little of the fundamental, so the pitch of the piece is never lost
+    if (prev) for (let h = 1; h <= H; h++) { re[h] = 0.55 * prev.re[h] + 0.45 * re[h]; im[h] = 0.55 * prev.im[h] + 0.45 * im[h]; }
+    prev = { re, im }; osc.setPeriodicWave(ac.createPeriodicWave(re, im));
+    const level = Math.min(1, pk * 3.5); g.gain.setTargetAtTime(0.22 * level, ac.currentTime, 0.05); return level;
+  }
+  function stop() { if (g) g.gain.setTargetAtTime(0, ac.currentTime, 0.12); prev = null; }
+  function ping(n) {                         // the plain note of a piece, two seconds
+    start(n); const re = new Float32Array([0, 1, .4, .2, .1]), im = new Float32Array(5); osc.setPeriodicWave(ac.createPeriodicWave(re, im));
+    const t = ac.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+  }
+  return { note, start, feed, stop, ping };
+})();
+
+let n = Math.max(1, parseInt(new URLSearchParams(location.search).get("n")) || 1), on = false;
+const v = document.getElementById("v"), cv = document.createElement("canvas"); cv.width = 256; cv.height = 8; const cx = cv.getContext("2d", { willReadFrequently: true });
+function label() { document.getElementById("no").textContent = "No. " + n; document.getElementById("nt").textContent = "its note: " + WD.note(n)[0]; if (on) WD.start(n); }
+document.getElementById("up").onclick = () => { n++; label(); }; document.getElementById("dn").onclick = () => { n = Math.max(1, n - 1); label(); }; label();
+function tick() {
+  if (on && v.videoWidth) {
+    const w = v.videoWidth * 0.5, h = Math.max(8, v.videoHeight * 0.02);      // a band across the middle of the camera picture
+    cx.drawImage(v, (v.videoWidth - w) / 2, (v.videoHeight - h) / 2, w, h, 0, 0, 256, 8);
+    const d = cx.getImageData(0, 0, 256, 8).data, lum = new Float32Array(256);
+    for (let x = 0; x < 256; x++) { let a = 0; for (let y = 0; y < 8; y++) { const p = (y * 256 + x) * 4; a += d[p] + d[p + 1] + d[p + 2]; } lum[x] = a / 6120; }
+    document.getElementById("meter").style.width = (WD.feed(lum) * 60) + "%";
+  }
+  setTimeout(tick, 50);
+}
+document.getElementById("go").onclick = async () => {
+  WD.start(n);                                                                // sound has to start inside the tap
+  try { v.srcObject = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } } }); await v.play(); on = true; document.getElementById("go").hidden = true; }
+  catch (e) { document.getElementById("err").textContent = "The camera did not open (" + e.name + "). Allow camera access for this page and reload."; }
+};
+tick();
+</script></body></html>
