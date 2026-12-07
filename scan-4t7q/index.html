@@ -22,9 +22,9 @@ button{font:inherit;color:var(--ice);background:rgba(13,20,29,.8);border:1px sol
 </style></head><body>
 <video id="v" playsinline muted autoplay></video>
 <div id="line"></div><div id="meter"></div>
-<div class="top"><div><b id="no">No. 1</b><span id="nt"></span></div><div class="step"><button id="dn" aria-label="Previous piece">&minus;</button><button id="up" aria-label="Next piece">+</button></div></div>
+<div class="top"><div><b id="no">No. 1</b><span id="nt"></span></div><div class="step"><button id="bp" aria-label="Test beep" style="font-size:13px;padding:0 10px">beep</button><button id="dn" aria-label="Previous piece">&minus;</button><button id="up" aria-label="Next piece">+</button></div></div>
 <button id="go">Tap to start<br><small style="font-size:13px;color:#8fa3b3">uses the camera and the speaker</small></button>
-<div class="bot"><span id="msg">Hold the line over the pattern and move slowly. The note stays, the colour of the sound changes. Turn the ringer on and the volume up.</span> <span id="err"></span><br>The picture never leaves this phone.</div>
+<div class="bot"><span id="msg">Hold the line over the pattern and move slowly. The note stays, the colour of the sound changes. Turn the ringer on and the volume up.</span> <span id="err"></span><br><span id="dbg" style="color:#9fe6f5"></span><br>You should hear one short beep when you tap start. The picture never leaves this phone.</div>
 <script>
 /* Warp Drive picture-to-sound engine (2026-12-06, Wenzl's idea). Shared by the merchandise page (reads the picture under the pointer)
    and the scan page (reads the phone camera). Nothing is a recording: a line of brightness values becomes ONE turn of the sound wave.
@@ -34,8 +34,16 @@ const WD = (() => {
   const V = [["C", 130.81], ["G", 196.00], ["E flat", 311.13], ["D", 293.66], ["G", 392.00], ["C", 261.63], ["F", 349.23]];
   const H = 40; let ac, osc, g, lp, prev = null;
   const note = n => V[(Math.max(1, n) - 1) % V.length];
+  function unlock() {                        // iPhone: the side switch silences web sound unless the page says it is playing media
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    try { if (!unlock.a) { const a = unlock.a = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="); a.loop = true; a.playsInline = true; a.play().catch(() => {}); } } catch (e) {}
+  }
+  function beep() {                          // a short separate tone, to prove the speaker works
+    const o = ac.createOscillator(), b = ac.createGain(), t = ac.currentTime; o.frequency.value = 523.25; b.gain.setValueAtTime(0, t); b.gain.linearRampToValueAtTime(0.25, t + 0.02); b.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    o.connect(b); b.connect(ac.destination); o.start(t); o.stop(t + 0.6);
+  }
   function start(n) {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume();
+    unlock(); ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume();
     if (!osc) { osc = ac.createOscillator(); g = ac.createGain(); g.gain.value = 0; lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 6000;
       osc.connect(g); g.connect(lp); lp.connect(ac.destination); osc.start(); }
     osc.frequency.setValueAtTime(note(n)[1], ac.currentTime); prev = null;
@@ -57,25 +65,27 @@ const WD = (() => {
     start(n); const re = new Float32Array([0, 1, .4, .2, .1]), im = new Float32Array(5); osc.setPeriodicWave(ac.createPeriodicWave(re, im));
     const t = ac.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
   }
-  return { note, start, feed, stop, ping };
+  return { note, start, feed, stop, ping, beep, state: () => ac ? ac.state : "off" };
 })();
 
 let n = Math.max(1, parseInt(new URLSearchParams(location.search).get("n")) || 1), on = false;
 const v = document.getElementById("v"), cv = document.createElement("canvas"); cv.width = 256; cv.height = 8; const cx = cv.getContext("2d", { willReadFrequently: true });
 function label() { document.getElementById("no").textContent = "No. " + n; document.getElementById("nt").textContent = "its note: " + WD.note(n)[0]; if (on) WD.start(n); }
 document.getElementById("up").onclick = () => { n++; label(); }; document.getElementById("dn").onclick = () => { n = Math.max(1, n - 1); label(); }; label();
+document.getElementById("bp").onclick = () => { WD.start(n); WD.beep(); };
 function tick() {
   if (on && v.videoWidth) {
     const w = v.videoWidth * 0.5, h = Math.max(8, v.videoHeight * 0.02);      // a band across the middle of the camera picture
     cx.drawImage(v, (v.videoWidth - w) / 2, (v.videoHeight - h) / 2, w, h, 0, 0, 256, 8);
     const d = cx.getImageData(0, 0, 256, 8).data, lum = new Float32Array(256);
     for (let x = 0; x < 256; x++) { let a = 0; for (let y = 0; y < 8; y++) { const p = (y * 256 + x) * 4; a += d[p] + d[p + 1] + d[p + 2]; } lum[x] = a / 6120; }
-    document.getElementById("meter").style.width = (WD.feed(lum) * 60) + "%";
+    const lv = WD.feed(lum); document.getElementById("meter").style.width = (lv * 60) + "%";
+    document.getElementById("dbg").textContent = "sound: " + WD.state() + " · pattern strength: " + Math.round(lv * 100) + "%";
   }
   setTimeout(tick, 50);
 }
 document.getElementById("go").onclick = async () => {
-  WD.start(n);                                                                // sound has to start inside the tap
+  WD.start(n); WD.beep();                                                     // sound has to start inside the tap; the beep proves the speaker works
   try { v.srcObject = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } } }); await v.play(); on = true; document.getElementById("go").hidden = true; }
   catch (e) { document.getElementById("err").textContent = "The camera did not open (" + e.name + "). Allow camera access for this page and reload."; }
 };
