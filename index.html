@@ -148,7 +148,7 @@ main>section{border-top:0}
 <nav class="nav"><div class="wrap">
   <a class="brand" href="#top">WARP DRIVE</a>
   <span class="links"><a href="#show">Show</a><a href="#world">World</a><a href="#vision">Vision</a></span>
-  <a class="cta" href="#set">Watch the set</a>
+  <a class="cta" href="#" id="watchset">Watch the set</a>
 </div></nav>
 <header class="hero">
   <div class="loopbox" role="img" aria-label="Footage from the first Warp Drive show, cutting between many looks: green and blue projected rings and cubes, saxophone, red projections, white light beams, and jets of white fog firing as the music drops"><video id="va" muted playsinline autoplay preload="auto" src="looks-a4.mp4"></video><video id="vb" muted playsinline preload="auto" style="opacity:0"></video></div>
@@ -174,7 +174,6 @@ start();window.addEventListener("load",start);document.addEventListener("visibil
   <p class="label">Where we are</p>
   <h2>The first full show is filmed.</h2>
   <p>On 25 November 2026 the whole system ran in front of cameras in a Los Angeles warehouse: decks, saxophone, a rear-projected wall and four moving heads, all driven from one program that reads the tracks as they play.</p>
-  <div class="video" id="set"><iframe src="https://www.youtube-nocookie.com/embed/ZAjWIIE8XNM?rel=0&amp;modestbranding=1&amp;playsinline=1" title="WENZL live at David's Warehouse, full set" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 </div><div class="bgrow"><span class="bgnote">Background: Moon Hooch live with strings, 2023</span></div></section>
 
 <section id="world"><div class="wrap">
@@ -260,6 +259,18 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 vs.forEach(function(v){io.observe(v);});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)vs.forEach(function(v){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)go(v);});});
 })();
+</script>
+<div id="setbox" hidden style="position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:4vmin">
+  <button id="setclose" aria-label="Close the video" style="position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer">&times;</button>
+  <div style="width:min(1200px,100%);aspect-ratio:16/9;background:#000"><iframe id="setframe" title="WENZL live at David's Warehouse, full set" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>
+</div>
+<script>
+/* 2026-12-08 (his ask): no second video on the page. "Watch the set" opens the full set over the page; it is loaded only when asked for. */
+(function(){var box=document.getElementById("setbox"),fr=document.getElementById("setframe");
+function open_(e){e.preventDefault();fr.src="https://www.youtube-nocookie.com/embed/ZAjWIIE8XNM?autoplay=1&rel=0&modestbranding=1&playsinline=1";box.hidden=false;box.style.display="flex";document.body.style.overflow="hidden";}
+function close_(){fr.src="about:blank";box.hidden=true;box.style.display="none";document.body.style.overflow="";}
+document.getElementById("watchset").addEventListener("click",open_);document.getElementById("setclose").addEventListener("click",close_);
+box.addEventListener("click",function(e){if(e.target===box)close_();});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close_();});})();
 </script>
 </body>
 </html>
