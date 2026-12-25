@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Way Maker · WENZL</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Way Maker, a gospel house version by WENZL. Written by Sinach.">
+<meta property="og:title" content="Way Maker · WENZL">
+<meta property="og:description" content="Gospel house version by WENZL. Written by Sinach. Out now on Spotify.">
+<meta property="og:image" content="https://warpdrive.world/waymaker/cover.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--void:#040506;--text:#f2f5f6;--dim:#8b949a;--faint:#5a6166;--gold:#e8c66a;--edge2:rgba(255,255,255,.22);
+    --wd:"DIN Condensed","DIN Alternate","Barlow Condensed","Helvetica Neue",Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;background:var(--void);color:var(--text);font-family:var(--wd);-webkit-font-smoothing:antialiased}
+  .stage{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:32px 16px;text-align:center}
+  .logo{width:min(300px,76vw);height:auto;display:block}
+  .cover{width:120px;aspect-ratio:1;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px var(--edge2),0 18px 50px rgba(232,198,106,.18)}
+  .dots{background-image:radial-gradient(circle at 50% 50%,var(--dotc,#f2f5f6) 0 46%,transparent 50%);background-size:var(--dot,4px) var(--dot,4px);
+    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(242,245,246,.18));font-weight:700;text-transform:uppercase}
+  h1{--dot:4.4px;font-size:clamp(40px,12vw,58px);line-height:.98;letter-spacing:.03em}
+  h1 .g{background-image:radial-gradient(circle at 50% 50%,var(--gold) 0 46%,transparent 50%);background-size:4.4px 4.4px;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{--dot:2.2px;font-size:15px;letter-spacing:.42em;padding-left:.42em}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:min(360px,100%);height:58px;border-radius:999px;background:var(--text);text-decoration:none}
+  .btn .t{--dotc:#050607;--dot:3px;font-size:26px;line-height:1;padding-top:3px;letter-spacing:.3em;padding-left:.3em;filter:none;
+    background-image:radial-gradient(circle at 50% 50%,#050607 0 58%,transparent 62%)}
+  .btn svg{width:16px;height:16px;color:#050607}
+  .fine{font-size:11px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase;line-height:1.9}
+</style>
+<script>
+/* Ad click tracker: every Meta ad links here (utm_content = ad name, e.g. wmad-30).
+   Fires the Meta Pixel (PageView + Listen_WayMaker + ViewContent, one event_id each), then sends the visitor to Spotify.
+   No personal data is read or stored here. */
+(function(){
+  var PIXEL='1270544253569934', SPOTIFY='https://open.spotify.com/track/3PJLo6i5TO6IwCwqVpsYLp';
+  var q=new URLSearchParams(location.search);
+  var ad=(q.get('utm_content')||'none').slice(0,80), camp=(q.get('utm_campaign')||'').slice(0,60), src=(q.get('utm_source')||'').slice(0,30);
+  var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  var params={ad_name:ad,utm_content:ad,utm_campaign:camp,utm_source:src,content_name:'Way Maker - WENZL',content_type:'music',content_ids:['3PJLo6i5TO6IwCwqVpsYLp']};
+  var sent=false, gone=false;
+  function fire(){
+    if(sent) return; sent=true;
+    try{
+      fbq('track','PageView',{},{eventID:'pv-'+id});
+      fbq('trackCustom','Listen_WayMaker',params,{eventID:'lw-'+id});
+      fbq('track','ViewContent',params,{eventID:'vc-'+id});
+    }catch(e){}
+  }
+  function go(){ if(gone) return; gone=true; location.replace(SPOTIFY); }
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;t.onload=function(){setTimeout(fire,0);setTimeout(go,500)};t.onerror=function(){go()};
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',PIXEL);
+  /* the pixel script normally loads in well under a second; never hold the visitor longer than 1.5 s */
+  setTimeout(function(){ fire(); setTimeout(go,400); },1200);
+  window.__wm={spotify:SPOTIFY};
+})();
+</script>
+</head>
+<body>
+<div class="stage">
+  <img class="logo" src="https://warpdrive.world/logo-33-row.png" alt="WARP DRIVE">
+  <img class="cover" src="https://warpdrive.world/waymaker/cover.jpg" alt="Way Maker by WENZL, cover art">
+  <h1 class="dots">Way <span class="g">Maker</span></h1>
+  <div class="dots sub">WENZL · OUT NOW</div>
+  <a class="btn" href="https://open.spotify.com/track/3PJLo6i5TO6IwCwqVpsYLp" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg><span class="t dots">Open in Spotify</span>
+  </a>
+  <div class="fine">Way Maker written by Sinach · gospel house version by WENZL</div>
+</div>
+</body>
+</html>
