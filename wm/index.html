@@ -26,7 +26,9 @@
   .field::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,rgba(4,5,6,.55) 0%,rgba(4,5,6,.85) 70%,var(--void) 100%)}
   .stage{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;
     padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
-  header img{width:min(220px,58vw);height:auto;display:block;margin:0 auto 16px}
+  header{text-align:center;margin:0 auto 16px}
+  .artist{--dot:5px;font-size:clamp(52px,16vw,72px);line-height:1;letter-spacing:.12em;padding-left:.12em;filter:drop-shadow(0 0 8px rgba(242,245,246,.2))}
+  .rec{margin-top:6px;font-size:10px;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;color:rgba(242,245,246,.45)}
   main{width:100%;max-width:440px;text-align:center}
 
   /* 1. the video: a still picture until tapped (no player download, no autoplay) */
@@ -74,7 +76,7 @@
   footer a{color:inherit;text-decoration:none;border-bottom:1px solid var(--edge2)}
 
   /* the logo look: DIN Condensed Bold letters printed as a dot screen, like the WARP DRIVE logo */
-  h1,.btn .t,.label{background-image:radial-gradient(circle at 50% 50%,var(--dotc,#f2f5f6) 0 46%,transparent 50%);background-size:var(--dot,5px) var(--dot,5px);
+  h1,.artist,.btn .t,.label{background-image:radial-gradient(circle at 50% 50%,var(--dotc,#f2f5f6) 0 46%,transparent 50%);background-size:var(--dot,5px) var(--dot,5px);
     -webkit-background-clip:text;background-clip:text;color:transparent}
   h1{--dot:4.4px;font-size:clamp(40px,12vw,56px);letter-spacing:.03em;filter:drop-shadow(0 0 6px rgba(242,245,246,.18))}
   h1 .g{background-image:radial-gradient(circle at 50% 50%,var(--gold) 0 46%,transparent 50%);background-size:4.4px 4.4px;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -102,7 +104,7 @@ fbq('track','PageView',AD,{eventID:eid('pv')});
 <body>
 <div class="field" aria-hidden="true"></div>
 <div class="stage">
-  <header><img src="https://warpdrive.world/logo-33-row-1280.webp" alt="WARP DRIVE" width="1280" height="301"></header>
+  <header><div class="artist">WENZL</div><div class="rec">Warp Drive Records</div></header>
   <main>
     <button class="vid" id="vid" type="button" aria-label="Play the Way Maker video">
       <img src="https://i.ytimg.com/vi/_KuBXx4GctM/hqdefault.jpg" srcset="https://i.ytimg.com/vi/_KuBXx4GctM/hqdefault.jpg 480w, https://i.ytimg.com/vi/_KuBXx4GctM/maxresdefault.jpg 1280w" sizes="(max-width:480px) 100vw, 440px" alt="WENZL on stage, Way Maker video" fetchpriority="high">
@@ -124,7 +126,7 @@ fbq('track','PageView',AD,{eventID:eid('pv')});
       <iframe name="kit_sink" title="" style="display:none" aria-hidden="true"></iframe>
       <!-- Kit form "Warp Drive community (Way Maker page)", id 10381786 -->
       <form action="https://app.kit.com/forms/10381786/subscriptions" method="post" target="kit_sink" onsubmit="join(event)">
-        <div class="flabel">Join the Warp Drive community</div>
+        <div class="flabel">Join the community</div>
         <div class="in">
           <input type="email" name="email_address" placeholder="your@email.com" required autocomplete="email" aria-label="Email">
           <button class="btn join" type="submit"><span class="t">Join</span></button>
@@ -134,7 +136,7 @@ fbq('track','PageView',AD,{eventID:eid('pv')});
       </form>
     </section>
   </main>
-  <footer>Way Maker written by Sinach · gospel house version by WENZL<br><a href="https://warpdrive.world">warpdrive.world</a></footer>
+  <footer>Way Maker written by Sinach · gospel house version by WENZL<br>Warp Drive Records · <a href="https://warpdrive.world">warpdrive.world</a></footer>
 </div>
 <script>
   var opened=false;
