@@ -88,6 +88,9 @@ fbq('track','PageView',AD,{eventID:eid('pv')});
     <a class="btn solid" id="listen" href="https://open.spotify.com/track/3PJLo6i5TO6IwCwqVpsYLp" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg><span class="t">Listen to Way Maker</span>
     </a>
+    <a class="btn ghost" id="watch" href="https://youtu.be/_KuBXx4GctM" target="_blank" rel="noopener" style="margin-top:12px;background:transparent;border:1px solid rgba(242,245,246,.55)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg><span class="t">Watch the video</span>
+    </a>
     <iframe name="kit_sink" title="" style="display:none" aria-hidden="true"></iframe>
     <!-- Kit form "Warp Drive community (Way Maker page)", id 10381786 -->
     <form action="https://app.kit.com/forms/10381786/subscriptions" method="post" target="kit_sink" onsubmit="join(event)">
@@ -114,6 +117,7 @@ fbq('track','PageView',AD,{eventID:eid('pv')});
     }catch(e){}
   }
   document.getElementById('listen').addEventListener('click',function(){ listened('tap'); });
+  try{document.getElementById('watch').addEventListener('click',function(){ if(window.fbq) fbq('trackCustom','Watch_YouTube',{content_name:'Way Maker video'}); });}catch(e){}
   // one automatic try to open Spotify in a new tab / the app; this page stays behind with the email join box
   window.addEventListener('load',function(){
     setTimeout(function(){
