@@ -5,59 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Way Maker · WENZL</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#040506">
 <meta name="description" content="Way Maker, a gospel house version by WENZL. Written by Sinach.">
 <meta property="og:title" content="Gospel meets tech house · Way Maker · WENZL">
-<meta property="og:description" content="Gospel meets techno. Way Maker, written by Sinach, gospel house version by WENZL. Out now on Spotify.">
+<meta property="og:description" content="Gospel meets tech house. Way Maker, written by Sinach, gospel house version by WENZL. Out now on Spotify.">
 <meta property="og:image" content="https://warpdrive.world/waymaker/cover.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preload" as="image" href="https://i.ytimg.com/vi/_KuBXx4GctM/hqdefault.jpg">
 <style>
-  :root{--void:#040506;--glass:rgba(14,16,18,.62);--edge:rgba(255,255,255,.10);--edge2:rgba(255,255,255,.22);
+  /* Barlow Condensed is the fallback only; Apple devices have DIN Condensed built in, so no font download on iPhone */
+  :root{--void:#040506;--glass:rgba(12,14,16,.66);--edge:rgba(255,255,255,.10);--edge2:rgba(255,255,255,.22);
     --text:#f2f5f6;--dim:#8b949a;--faint:#5a6166;--gold:#e8c66a;
-    --wd:"DIN Condensed","DIN Alternate","Barlow Condensed","Helvetica Neue",Arial,sans-serif}
+    --wd:"DIN Condensed","DIN Alternate","Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%;background:var(--void);color:var(--text);font-family:var(--wd);-webkit-font-smoothing:antialiased}
   body{overflow-x:hidden}
-  .field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .field video{position:absolute;left:50%;top:50%;width:max(110vw,110vh);height:auto;transform:translate(-50%,-50%);opacity:.42;filter:grayscale(.35) contrast(1.05);
-    -webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);mask-image:radial-gradient(closest-side,#000 45%,transparent 100%)}
-  .field::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,transparent 0%,rgba(4,5,6,.7) 70%,var(--void) 100%)}
+  /* still picture instead of the 3.6 MB background video */
+  .field{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--void) url(https://warpdrive.world/cast-disc-m.jpg) center/max(110vw,110vh) no-repeat}
+  .field::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,rgba(4,5,6,.55) 0%,rgba(4,5,6,.85) 70%,var(--void) 100%)}
   .stage{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;
-    padding:max(26px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
-  header{text-align:center;margin-bottom:6px}
-  header img{width:min(320px,78vw);height:auto;display:block;margin:0 auto}
-  .card{width:100%;max-width:440px;margin:auto 0;padding:30px 26px 28px;border-radius:26px;text-align:center;background:var(--glass);
-    box-shadow:inset 0 0 0 1px var(--edge),0 30px 80px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
-  .cover{width:132px;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;margin:0 auto 24px;box-shadow:0 0 0 1px var(--edge2),0 18px 50px rgba(232,198,106,.18)}
-  h1{font-weight:700;text-transform:uppercase;line-height:.98;margin-bottom:18px;text-wrap:balance}
-  .mission{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5;color:var(--dim);margin:0 auto 24px;max-width:340px}
-  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;border:0;border-radius:999px;font-family:var(--wd);font-weight:700;
+    padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+  header img{width:min(220px,58vw);height:auto;display:block;margin:0 auto 16px}
+  main{width:100%;max-width:440px;text-align:center}
+
+  /* 1. the video: a still picture until tapped (no player download, no autoplay) */
+  .vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer;
+    box-shadow:0 0 0 1px var(--edge2),0 24px 60px rgba(0,0,0,.6)}
+  .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .vid:hover img{transform:scale(1.02)}
+  .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+  .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;z-index:1;
+    background:rgba(4,5,6,.45);box-shadow:inset 0 0 0 1.5px rgba(242,245,246,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center}
+  .play svg{width:22px;height:22px;margin-left:4px;fill:var(--text)}
+  .vtag{position:absolute;left:14px;bottom:11px;z-index:1;font-family:var(--wd);font-weight:700;font-size:13px;letter-spacing:.28em;color:rgba(242,245,246,.85);text-transform:uppercase}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+
+  /* 2. title */
+  .label{margin:26px 0 10px}
+  h1{font-weight:700;text-transform:uppercase;line-height:.96;text-wrap:balance;margin-bottom:22px}
+
+  /* 3. the one main action */
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;border:0;border-radius:999px;font-family:var(--wd);font-weight:700;
     text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease}
   .btn:active{transform:scale(.97)}
   .solid{background:var(--text);color:#050607}
   .solid:hover{box-shadow:0 0 0 6px rgba(242,245,246,.08)}
-  .btn svg{width:16px;height:16px;margin-left:-.3em}
-  form{margin-top:26px;padding-top:22px;border-top:1px solid var(--edge)}
-  .flabel{font-size:12px;letter-spacing:.3em;padding-left:.3em;color:var(--dim);margin-bottom:14px;text-transform:uppercase}
+  .btn svg{width:20px;height:20px;flex:0 0 auto}
+  .credit{font-size:12px;letter-spacing:.26em;padding-left:.26em;color:var(--dim);margin-top:14px;text-transform:uppercase}
+
+  /* 4. below: why, then the email join */
+  .more{margin-top:44px;padding:26px 22px 24px;border-radius:22px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--edge);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .mission{font-family:var(--sans);font-size:15px;line-height:1.55;color:var(--dim);margin:0 auto 20px;max-width:340px}
+  .mission b{color:var(--text);font-weight:500}
+  .flabel{font-size:13px;letter-spacing:.3em;padding-left:.3em;color:var(--text);margin-bottom:12px;text-transform:uppercase}
   .in{display:flex;gap:8px}
-  input{flex:1;min-width:0;height:54px;padding:0 20px;border-radius:999px;border:0;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--edge2);
-    color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:16px;outline:none}
+  input{flex:1;min-width:0;height:52px;padding:0 20px;border-radius:999px;border:0;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--edge2);
+    color:var(--text);font-family:var(--sans);font-size:16px;outline:none}
   input::placeholder{color:var(--faint)}
   input:focus{box-shadow:inset 0 0 0 1px var(--text)}
-  .join{flex:0 0 auto;width:auto;height:54px;padding:0 22px 0 calc(22px + .3em)}
+  .join{flex:0 0 auto;width:auto;height:52px;padding:0 22px 0 calc(22px + .3em);background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px rgba(242,245,246,.6)}
+  .join .t{--dotc:#f2f5f6}
   .fine{font-size:11px;letter-spacing:.24em;color:var(--faint);margin-top:12px;text-transform:uppercase}
   .thanks{display:none;font-size:15px;letter-spacing:.2em;color:var(--gold);margin-top:14px;text-transform:uppercase}
-  footer{margin-top:22px;text-align:center;font-size:11px;letter-spacing:.24em;line-height:1.9;color:var(--faint);text-transform:uppercase}
+  footer{margin-top:26px;text-align:center;font-size:11px;letter-spacing:.24em;line-height:1.9;color:var(--faint);text-transform:uppercase}
   footer a{color:inherit;text-decoration:none;border-bottom:1px solid var(--edge2)}
+
   /* the logo look: DIN Condensed Bold letters printed as a dot screen, like the WARP DRIVE logo */
   h1,.btn .t,.label{background-image:radial-gradient(circle at 50% 50%,var(--dotc,#f2f5f6) 0 46%,transparent 50%);background-size:var(--dot,5px) var(--dot,5px);
-    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(242,245,246,.18))}
-  h1{--dot:4.4px;font-size:clamp(38px,11vw,54px);letter-spacing:.03em}
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  h1{--dot:4.4px;font-size:clamp(40px,12vw,56px);letter-spacing:.03em;filter:drop-shadow(0 0 6px rgba(242,245,246,.18))}
   h1 .g{background-image:radial-gradient(circle at 50% 50%,var(--gold) 0 46%,transparent 50%);background-size:4.4px 4.4px;-webkit-background-clip:text;background-clip:text;color:transparent}
-  .label{--dotc:var(--gold);--dot:2.4px;font-size:14px;font-weight:700;letter-spacing:.34em;padding-left:.34em;margin-bottom:14px;text-transform:uppercase}
-  .btn .t{--dot:3px;font-size:26px;line-height:1;padding-top:3px;letter-spacing:.3em;padding-left:.3em;filter:none;
+  .label{--dotc:var(--gold);--dot:2.4px;font-size:14px;font-weight:700;letter-spacing:.34em;padding-left:.34em;text-transform:uppercase}
+  .btn .t{--dot:3px;font-size:25px;line-height:1;padding-top:3px;letter-spacing:.22em;padding-left:.22em;
     background-image:radial-gradient(circle at 50% 50%,var(--dotc) 0 58%,transparent 62%)}
   .solid .t{--dotc:#050607}
-  @media (prefers-reduced-motion:reduce){.field video{display:none}}
+  .join .t{font-size:22px}
 </style>
 <!-- Meta Pixel: "Wenzl McGowen's pixel" (dataset 1270544253569934). Ads link here with utm_content = ad name (e.g. wmad-30). -->
 <script>
@@ -75,42 +100,47 @@ fbq('track','PageView',AD,{eventID:eid('pv')});
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1270544253569934&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
-<div class="field" aria-hidden="true">
-  <video src="https://warpdrive.world/cast-disc-m.mp4" poster="https://warpdrive.world/cast-disc-m.jpg" autoplay muted loop playsinline preload="metadata"></video>
-</div>
+<div class="field" aria-hidden="true"></div>
 <div class="stage">
-  <header><img src="https://warpdrive.world/logo-33-row.png" alt="WARP DRIVE"></header>
-  <main class="card">
-    <img class="cover" src="https://warpdrive.world/waymaker/cover.jpg" alt="Way Maker by WENZL, cover art">
+  <header><img src="https://warpdrive.world/logo-33-row-1280.webp" alt="WARP DRIVE" width="1280" height="301"></header>
+  <main>
+    <button class="vid" id="vid" type="button" aria-label="Play the Way Maker video">
+      <img src="https://i.ytimg.com/vi/_KuBXx4GctM/hqdefault.jpg" srcset="https://i.ytimg.com/vi/_KuBXx4GctM/hqdefault.jpg 480w, https://i.ytimg.com/vi/_KuBXx4GctM/maxresdefault.jpg 1280w" sizes="(max-width:480px) 100vw, 440px" alt="WENZL on stage, Way Maker video" fetchpriority="high">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="vtag">Watch the video</span>
+    </button>
+
     <div class="label">Way Maker · out now</div>
-    <div class="vid" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin:0 0 18px;background:#000">
-      <iframe src="https://www.youtube-nocookie.com/embed/_KuBXx4GctM?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="WENZL - Way Maker (Tech House Remix) | Official Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
-    </div>
     <h1>Gospel meets <span class="g">tech house</span>.</h1>
-    <p class="mission">Loving Jesus doesn't need judgment, fear or closed minds. I'm building a community of people who love gospel and techno. WENZL</p>
+
     <a class="btn solid" id="listen" href="https://open.spotify.com/track/3PJLo6i5TO6IwCwqVpsYLp" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg><span class="t">Listen to Way Maker</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.15a.65.65 0 0 1-.9.22c-2.46-1.5-5.56-1.84-9.2-1.01a.66.66 0 0 1-.3-1.28c3.99-.91 7.4-.52 10.18 1.17.31.19.41.59.22.9zm1.28-2.85a.82.82 0 0 1-1.13.27c-2.82-1.73-7.11-2.23-10.44-1.22a.82.82 0 1 1-.48-1.57c3.8-1.15 8.53-.6 11.78 1.4.39.23.51.73.27 1.12zm.11-2.97C14.8 8.82 9.2 8.63 5.96 9.62a.98.98 0 1 1-.57-1.88c3.72-1.13 9.9-.91 13.8 1.41a.98.98 0 0 1-1 1.68z"/></svg>
+      <span class="t">Listen on Spotify</span>
     </a>
-    <a class="btn ghost" id="watch" href="https://youtu.be/_KuBXx4GctM" target="_blank" rel="noopener" style="margin-top:12px;background:transparent;border:1px solid rgba(242,245,246,.55)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg><span class="t">Watch the video</span>
-    </a>
-    <iframe name="kit_sink" title="" style="display:none" aria-hidden="true"></iframe>
-    <!-- Kit form "Warp Drive community (Way Maker page)", id 10381786 -->
-    <form action="https://app.kit.com/forms/10381786/subscriptions" method="post" target="kit_sink" onsubmit="join(event)">
-      <div class="flabel">Join the Warp Drive community</div>
-      <div class="in">
-        <input type="email" name="email_address" placeholder="your@email.com" required autocomplete="email" aria-label="Email">
-        <button class="btn solid join" type="submit"><span class="t">Join</span></button>
-      </div>
-      <div class="thanks" id="thanks">You're on the list</div>
-      <div class="fine">New music · next show · first tickets</div>
-    </form>
+    <div class="credit">WENZL · written by Sinach</div>
+
+    <section class="more">
+      <p class="mission">Loving Jesus doesn't need judgment, fear or closed minds. <b>I'm building a community of people who love gospel and tech house.</b> WENZL</p>
+      <iframe name="kit_sink" title="" style="display:none" aria-hidden="true"></iframe>
+      <!-- Kit form "Warp Drive community (Way Maker page)", id 10381786 -->
+      <form action="https://app.kit.com/forms/10381786/subscriptions" method="post" target="kit_sink" onsubmit="join(event)">
+        <div class="flabel">Join the Warp Drive community</div>
+        <div class="in">
+          <input type="email" name="email_address" placeholder="your@email.com" required autocomplete="email" aria-label="Email">
+          <button class="btn join" type="submit"><span class="t">Join</span></button>
+        </div>
+        <div class="thanks" id="thanks">You're on the list</div>
+        <div class="fine">New music · next show · first tickets</div>
+      </form>
+    </section>
   </main>
   <footer>Way Maker written by Sinach · gospel house version by WENZL<br><a href="https://warpdrive.world">warpdrive.world</a></footer>
 </div>
 <script>
-  var SPOTIFY='https://open.spotify.com/track/3PJLo6i5TO6IwCwqVpsYLp', opened=false;
-  // Listen_WayMaker + ViewContent fire once, on the actual open (automatic or tap), each with its own event_id
+  var opened=false;
+  // Listen_WayMaker + ViewContent fire once, on a real tap, each with its own event_id.
+  // (No automatic Spotify open any more: browsers block a pop-up without a tap, and Instagram's
+  //  in-app browser can return a blank window, so "auto" counted listens that did not happen.)
   function listened(how){
     if(opened) return; opened=true;
     try{
@@ -120,12 +150,15 @@ fbq('track','PageView',AD,{eventID:eid('pv')});
     }catch(e){}
   }
   document.getElementById('listen').addEventListener('click',function(){ listened('tap'); });
-  try{document.getElementById('watch').addEventListener('click',function(){ if(window.fbq) fbq('trackCustom','Watch_YouTube',{content_name:'Way Maker video'}); });}catch(e){}
-  // one automatic try to open Spotify in a new tab / the app; this page stays behind with the email join box
-  window.addEventListener('load',function(){
-    setTimeout(function(){
-      try{ var w=window.open(SPOTIFY,'_blank'); if(w){ try{w.opener=null;}catch(x){} listened('auto'); } }catch(e){}
-    },350);
+  // the video player loads only when tapped (saves about 0.5-1.3 MB on arrival); sound on, since he tapped
+  document.getElementById('vid').addEventListener('click',function(){
+    var b=this; if(b.querySelector('iframe')) return;
+    try{ fbq('trackCustom','Watch_YouTube',Object.assign({content_name:'Way Maker video'},AD),{eventID:eid('yt')}); }catch(e){}
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/_KuBXx4GctM?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+    f.title='WENZL - Way Maker (Tech House Remix) | Official Video';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+    b.appendChild(f);
   });
   function join(e){
     try{ fbq('trackCustom','Join_Community',AD,{eventID:eid('join')}); fbq('track','Lead',Object.assign({content_name:'Warp Drive community'},AD),{eventID:eid('lead')}); }catch(x){}
